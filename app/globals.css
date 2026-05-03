@@ -19,8 +19,496 @@
   }
 }
 
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+}
+
+/* transición de páginas */
+.page-transition {
+  animation: pageFadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+@keyframes pageFadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* =========================
+   LOGIN ANIMADO
+   Todo aislado al login
+========================= */
+
+.login-animated-bg {
+  background:
+    radial-gradient(circle at top right, rgba(34, 211, 238, 0.14), transparent 22%),
+    radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.16), transparent 24%),
+    linear-gradient(135deg, #020617 0%, #07182b 45%, #081120 100%);
+}
+
+.login-grid {
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 90%);
+  -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 90%);
+  animation: loginGridMove 18s linear infinite;
+}
+
+@keyframes loginGridMove {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(42px, 42px, 0);
+  }
+}
+
+.login-blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: 0.8;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.login-blob-1 {
+  width: 340px;
+  height: 340px;
+  left: -80px;
+  top: -60px;
+  background: rgba(34, 211, 238, 0.22);
+  animation: blobFloatOne 10s ease-in-out infinite;
+}
+
+.login-blob-2 {
+  width: 320px;
+  height: 320px;
+  right: -90px;
+  top: 10%;
+  background: rgba(59, 130, 246, 0.22);
+  animation: blobFloatTwo 12s ease-in-out infinite;
+}
+
+.login-blob-3 {
+  width: 320px;
+  height: 320px;
+  left: 8%;
+  bottom: -120px;
+  background: rgba(99, 102, 241, 0.22);
+  animation: blobFloatThree 14s ease-in-out infinite;
+}
+
+.login-blob-4 {
+  width: 240px;
+  height: 240px;
+  right: 12%;
+  bottom: 8%;
+  background: rgba(14, 165, 233, 0.16);
+  animation: blobFloatFour 9s ease-in-out infinite;
+}
+
+.login-center-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 560px;
+  height: 560px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 68%);
+  filter: blur(40px);
+  animation: centerPulse 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.login-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.login-particles span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 18px rgba(125, 211, 252, 0.65);
+  animation: particleFloat 8s linear infinite;
+}
+
+.login-particles span:nth-child(1) { left: 12%; top: 24%; animation-delay: 0s; }
+.login-particles span:nth-child(2) { left: 26%; top: 74%; animation-delay: 1.2s; }
+.login-particles span:nth-child(3) { right: 18%; top: 20%; animation-delay: 2.1s; }
+.login-particles span:nth-child(4) { right: 26%; bottom: 14%; animation-delay: 3.1s; }
+.login-particles span:nth-child(5) { left: 48%; top: 12%; animation-delay: 4s; }
+.login-particles span:nth-child(6) { left: 58%; bottom: 10%; animation-delay: 5.2s; }
+
+.login-card-glow::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -35% auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.14), transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+@keyframes blobFloatOne {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 35px) scale(1.12); }
+}
+
+@keyframes blobFloatTwo {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-45px, 40px) scale(1.14); }
+}
+
+@keyframes blobFloatThree {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(38px, -32px) scale(1.1); }
+}
+
+@keyframes blobFloatFour {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-26px, -22px) scale(1.12); }
+}
+
+@keyframes centerPulse {
+  0%, 100% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-60px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   AQUA CONTROL HAMSTER
+========================= */
+
+body:has(.ac-hamster-overlay) {
+  overflow: hidden;
+}
+
+.ac-hamster-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #f3f4f6;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  opacity: 1;
+}
+
+.ac-hamster-overlay--enter {
+  animation: overlayFadeIn 1s ease;
+}
+
+.ac-hamster-overlay--exit {
+  animation: overlayFadeOut 1s ease forwards;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ac-wheel-and-hamster {
+  --dur: 1s;
+  position: relative;
+  width: 7em;
+  height: 7em;
+  font-size: 11px;
+}
+
+.ac-wheel,
+.ac-hamster,
+.ac-hamster div,
+.ac-spoke {
+  position: absolute;
+}
+
+.ac-wheel,
+.ac-spoke {
+  border-radius: 50%;
+  top: -45%;
+  left: -45%;
+  width: 180%;
+  height: 180%;
+}
+
+.ac-wheel {
+  background: radial-gradient(
+    100% 100% at center,
+    hsla(0, 0%, 60%, 0) 47.8%,
+    hsl(0, 0%, 60%) 48%
+  );
+  z-index: 2;
+}
+
+.ac-hamster {
+  animation: ac-hamster var(--dur) ease-in-out infinite;
+  top: 50%;
+  left: calc(50% - 3.5em);
+  width: 7em;
+  height: 3.75em;
+  transform: rotate(4deg) translate(-0.8em, 1.85em);
+  transform-origin: 50% 0;
+  z-index: 1;
+}
+
+.ac-hamster__head {
+  animation: ac-hamsterHead var(--dur) ease-in-out infinite;
+  background: hsl(30, 90%, 55%);
+  border-radius: 70% 30% 0 100% / 40% 25% 25% 60%;
+  box-shadow:
+    0 -0.25em 0 hsl(30, 90%, 80%) inset,
+    0.75em -1.55em 0 hsl(30, 90%, 90%) inset;
+  top: 0;
+  left: -2em;
+  width: 2.75em;
+  height: 2.5em;
+  transform-origin: 100% 50%;
+}
+
+.ac-hamster__ear {
+  animation: ac-hamsterEar var(--dur) ease-in-out infinite;
+  background: hsl(0, 90%, 85%);
+  border-radius: 50%;
+  box-shadow: -0.25em 0 hsl(30, 90%, 55%) inset;
+  top: -0.25em;
+  right: -0.25em;
+  width: 0.75em;
+  height: 0.75em;
+  transform-origin: 50% 75%;
+}
+
+.ac-hamster__eye {
+  animation: ac-hamsterEye var(--dur) linear infinite;
+  background-color: hsl(0, 0%, 0%);
+  border-radius: 50%;
+  top: 0.375em;
+  left: 1.25em;
+  width: 0.5em;
+  height: 0.5em;
+}
+
+.ac-hamster__nose {
+  background: hsl(0, 90%, 75%);
+  border-radius: 35% 65% 85% 15% / 70% 50% 50% 30%;
+  top: 0.75em;
+  left: 0;
+  width: 0.2em;
+  height: 0.25em;
+}
+
+.ac-hamster__body {
+  animation: ac-hamsterBody var(--dur) ease-in-out infinite;
+  background: hsl(30, 90%, 90%);
+  border-radius: 50% 30% 50% 30% / 15% 60% 40% 40%;
+  box-shadow:
+    0.1em 0.75em 0 hsl(30, 90%, 55%) inset,
+    0.15em -0.5em 0 hsl(30, 90%, 80%) inset;
+  top: 0.25em;
+  left: 2em;
+  width: 4.5em;
+  height: 3em;
+  transform-origin: 17% 50%;
+  transform-style: preserve-3d;
+}
+
+.ac-hamster__limb--fr,
+.ac-hamster__limb--fl {
+  clip-path: polygon(0 0, 100% 0, 70% 80%, 60% 100%, 0% 100%, 40% 80%);
+  top: 2em;
+  left: 0.5em;
+  width: 1em;
+  height: 1.5em;
+  transform-origin: 50% 0;
+}
+
+.ac-hamster__limb--fr {
+  animation: ac-hamsterFRLimb var(--dur) linear infinite;
+  background: linear-gradient(hsl(30, 90%, 80%) 80%, hsl(0, 90%, 75%) 80%);
+  transform: rotate(15deg) translateZ(-1px);
+}
+
+.ac-hamster__limb--fl {
+  animation: ac-hamsterFLLimb var(--dur) linear infinite;
+  background: linear-gradient(hsl(30, 90%, 90%) 80%, hsl(0, 90%, 85%) 80%);
+  transform: rotate(15deg);
+}
+
+.ac-hamster__limb--br,
+.ac-hamster__limb--bl {
+  border-radius: 0.75em 0.75em 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 70% 90%, 70% 100%, 30% 100%, 40% 90%, 0% 30%);
+  top: 1em;
+  left: 2.8em;
+  width: 1.5em;
+  height: 2.5em;
+  transform-origin: 50% 30%;
+}
+
+.ac-hamster__limb--br {
+  animation: ac-hamsterBRLimb var(--dur) linear infinite;
+  background: linear-gradient(hsl(30, 90%, 80%) 90%, hsl(0, 90%, 75%) 90%);
+  transform: rotate(-25deg) translateZ(-1px);
+}
+
+.ac-hamster__limb--bl {
+  animation: ac-hamsterBLLimb var(--dur) linear infinite;
+  background: linear-gradient(hsl(30, 90%, 90%) 90%, hsl(0, 90%, 85%) 90%);
+  transform: rotate(-25deg);
+}
+
+.ac-hamster__tail {
+  animation: ac-hamsterTail var(--dur) linear infinite;
+  background: hsl(0, 90%, 85%);
+  border-radius: 0.25em 50% 50% 0.25em;
+  box-shadow: 0 -0.2em 0 hsl(0, 90%, 75%) inset;
+  top: 1.5em;
+  right: -0.5em;
+  width: 1em;
+  height: 0.5em;
+  transform: rotate(30deg) translateZ(-1px);
+  transform-origin: 0.25em 0.25em;
+}
+
+.ac-spoke {
+  animation: ac-spoke var(--dur) linear infinite;
+  background:
+    radial-gradient(100% 100% at center, hsl(0, 0%, 60%) 4.8%, hsla(0, 0%, 60%, 0) 5%),
+    linear-gradient(hsla(0, 0%, 55%, 0) 46.9%, hsl(0, 0%, 65%) 47% 52.9%, hsla(0, 0%, 65%, 0) 53%) 50% 50% / 99% 99% no-repeat;
+}
+
+@keyframes ac-hamster {
+  from, to { transform: rotate(4deg) translate(-0.8em, 1.85em); }
+  50% { transform: rotate(0) translate(-0.8em, 1.85em); }
+}
+
+@keyframes ac-hamsterHead {
+  from, 25%, 50%, 75%, to { transform: rotate(0); }
+  12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(8deg); }
+}
+
+@keyframes ac-hamsterEye {
+  from, 90%, to { transform: scaleY(1); }
+  95% { transform: scaleY(0); }
+}
+
+@keyframes ac-hamsterEar {
+  from, 25%, 50%, 75%, to { transform: rotate(0); }
+  12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(12deg); }
+}
+
+@keyframes ac-hamsterBody {
+  from, 25%, 50%, 75%, to { transform: rotate(0); }
+  12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(-2deg); }
+}
+
+@keyframes ac-hamsterFRLimb {
+  from, 25%, 50%, 75%, to { transform: rotate(50deg) translateZ(-1px); }
+  12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(-30deg) translateZ(-1px); }
+}
+
+@keyframes ac-hamsterFLLimb {
+  from, 25%, 50%, 75%, to { transform: rotate(-30deg); }
+  12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(50deg); }
+}
+
+@keyframes ac-hamsterBRLimb {
+  from, 25%, 50%, 75%, to { transform: rotate(-60deg) translateZ(-1px); }
+  12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(20deg) translateZ(-1px); }
+}
+
+@keyframes ac-hamsterBLLimb {
+  from, 25%, 50%, 75%, to { transform: rotate(20deg); }
+  12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(-60deg); }
+}
+
+@keyframes ac-hamsterTail {
+  from, 25%, 50%, 75%, to { transform: rotate(30deg) translateZ(-1px); }
+  12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(10deg) translateZ(-1px); }
+}
+
+@keyframes ac-spoke {
+  from { transform: rotate(0); }
+  to { transform: rotate(-1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .page-transition,
+  .login-grid,
+  .login-blob,
+  .login-center-glow,
+  .login-particles span,
+  .hamster,
+  .hamster__head,
+  .hamster__ear,
+  .hamster__eye,
+  .hamster__body,
+  .hamster__limb--fr,
+  .hamster__limb--fl,
+  .hamster__limb--br,
+  .hamster__limb--bl,
+  .hamster__tail,
+  .spoke {
+    animation: none !important;
+  }
 }
